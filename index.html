@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Premier League Surveys — Login/Signup</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif;}
+body{
+  background:linear-gradient(135deg,#2b0040,#5a008f);
+  color:#fff;display:flex;justify-content:center;align-items:center;
+  min-height:100vh;flex-direction:column;
+}
+.logos{display:flex;justify-content:center;gap:15px;margin-bottom:20px;flex-wrap:wrap;}
+.logos img{
+  width:50px;height:50px;border-radius:50%;
+  background:#fff;padding:5px;
+  animation:spin 5s linear infinite;
+}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.container{
+  background:rgba(255,255,255,0.1);padding:30px;border-radius:15px;
+  width:400px;text-align:center;backdrop-filter:blur(8px);
+}
+h1{color:#ffcc00;margin-bottom:20px;}
+.tabs{display:flex;justify-content:space-around;margin-bottom:20px;}
+.tab{flex:1;padding:10px;cursor:pointer;font-weight:bold;color:#ddd;transition:0.3s;}
+.tab.active{background:#ffcc00;color:#2b0040;border-radius:10px;}
+form{display:none;text-align:left;}
+form.active{display:block;}
+.form-group{margin-bottom:15px;position:relative;}
+label{display:block;margin-bottom:5px;color:#ffcc00;font-size:0.9rem;}
+input{width:100%;padding:10px;border-radius:8px;border:none;font-size:1rem;}
+button{
+  width:100%;padding:12px;background:#ffcc00;color:#2b0040;border:none;
+  border-radius:8px;font-weight:bold;cursor:pointer;margin-top:10px;position:relative;
+}
+button:hover{background:#ffd633;}
+.spinner{
+  display:inline-block;width:20px;height:20px;
+  border:3px solid #2b0040;border-top:3px solid #fff;border-radius:50%;
+  animation:spin 0.8s linear infinite;
+}
+.message{margin-top:10px;font-size:0.9rem;text-align:center;}
+.eye-icon{
+  position:absolute;right:10px;top:35px;cursor:pointer;
+  color:#2b0040;background:#ffcc00;padding:2px 6px;border-radius:5px;
+}
+.notice-box{
+  margin-top:15px;padding:10px;border:2px solid #ffcc00;border-radius:10px;
+  background:rgba(255,255,255,0.1);color:lightgreen;font-weight:bold;
+  text-align:center;display:none;
+}
+</style>
+</head>
+<body>
+
+<div class="logos">
+  <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" alt="Arsenal">
+  <img src="https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg" alt="Man Utd">
+  <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg" alt="Liverpool">
+  <img src="https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg" alt="Man City">
+  <img src="https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg" alt="Chelsea">
+</div>
+
+
+<div class="container">
+  <h1>Premier League Surveys</h1>
+  <div class="tabs">
+    <div class="tab active" id="signupTab">Sign Up</div>
+    <div class="tab" id="loginTab">Login</div>
+  </div>
+
+  <!-- Sign Up -->
+  <form id="signupForm" class="active">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input id="signupName" type="text" placeholder="Enter your name" required />
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input id="signupPhone" type="tel" placeholder="Enter your phone number" required />
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input id="signupEmail" type="email" placeholder="Enter your email" required />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input id="signupPassword" type="password" placeholder="Create a password" required />
+      <span class="eye-icon" onclick="togglePassword('signupPassword')">👁️</span>
+    </div>
+    <button type="submit">Sign Up</button>
+    <div id="signupMsg" class="message"></div>
+  </form>
+
+  <!-- Login -->
+  <form id="loginForm">
+    <div class="form-group">
+      <label>Email</label>
+      <input id="loginEmail" type="email" placeholder="Enter your email" required />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input id="loginPassword" type="password" placeholder="Enter your password" required />
+      <span class="eye-icon" onclick="togglePassword('loginPassword')">👁️</span>
+    </div>
+    <button type="submit" id="loginBtn">Login</button>
+    <div id="loginMsg" class="message"></div>
+    <a href="#" id="forgotPasswordLink" style="color:#ffcc00;font-size:0.9rem;display:block;margin-top:10px;text-align:center;">Forgot Password?</a>
+  </form>
+
+  <!-- Forgot Password -->
+  <form id="forgotPasswordForm">
+    <div class="form-group">
+      <label>Enter your phone number</label>
+      <input id="forgotPhone" type="tel" placeholder="Enter your registered phone" required />
+    </div>
+    <button type="button" id="sendCodeBtn">Send Code</button>
+    <div class="notice-box" id="noticeBox">✅ Check code sent to your number</div>
+  </form>
+
+  <!-- Verify Code -->
+  <form id="verifyCodeForm">
+    <div class="form-group">
+      <label>Enter the code sent to your phone</label>
+      <input id="verifyCodeInput" type="text" maxlength="4" placeholder="4-digit code" required />
+    </div>
+    <button type="button" id="verifyCodeBtn">Verify Code</button>
+    <div class="notice-box" id="verifyMsg"></div>
+  </form>
+
+  <!-- Reset Password -->
+  <form id="resetPasswordForm">
+    <div class="form-group">
+      <label>Enter new password</label>
+      <input id="newPassword" type="password" placeholder="New password" required />
+      <span class="eye-icon" onclick="togglePassword('newPassword')">👁️</span>
+    </div>
+    <button type="button" id="resetPasswordBtn">Reset Password</button>
+    <div class="notice-box" id="resetMsg"></div>
+  </form>
+</div>
+
+<script>
+const signupTab=document.getElementById('signupTab');
+const loginTab=document.getElementById('loginTab');
+const signupForm=document.getElementById('signupForm');
+const loginForm=document.getElementById('loginForm');
+const forgotForm=document.getElementById('forgotPasswordForm');
+const verifyForm=document.getElementById('verifyCodeForm');
+const resetForm=document.getElementById('resetPasswordForm');
+const forgotLink=document.getElementById('forgotPasswordLink');
+const noticeBox=document.getElementById('noticeBox');
+const loginBtn=document.getElementById('loginBtn');
+let generatedCode="";
+let verifiedPhone="";
+
+// Tab switching
+signupTab.addEventListener('click',()=>{
+  signupTab.classList.add('active');loginTab.classList.remove('active');
+  signupForm.classList.add('active');loginForm.classList.remove('active');
+  forgotForm.classList.remove('active');verifyForm.classList.remove('active');resetForm.classList.remove('active');
+});
+loginTab.addEventListener('click',()=>{
+  loginTab.classList.add('active');signupTab.classList.remove('active');
+  loginForm.classList.add('active');signupForm.classList.remove('active');
+  forgotForm.classList.remove('active');verifyForm.classList.remove('active');resetForm.classList.remove('active');
+});
+forgotLink.addEventListener('click',(e)=>{
+  e.preventDefault();
+  signupForm.classList.remove('active');
+  loginForm.classList.remove('active');
+  forgotForm.classList.add('active');
+});
+
+// Sign Up
+signupForm.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  const name=document.getElementById('signupName').value.trim();
+  const phone=document.getElementById('signupPhone').value.trim();
+  const email=document.getElementById('signupEmail').value.trim();
+  const pass=document.getElementById('signupPassword').value.trim();
+  let users=JSON.parse(localStorage.getItem('users')||"[]");
+  if(users.find(u=>u.email===email)){
+    document.getElementById('signupMsg').style.color='salmon';
+    document.getElementById('signupMsg').textContent='❌ Email already registered!';
+    return;
+  }
+  users.push({name,phone,email,password:pass});
+  localStorage.setItem('users',JSON.stringify(users));
+  document.getElementById('signupMsg').style.color='lightgreen';
+  document.getElementById('signupMsg').textContent='✅ Account created successfully!';
+  setTimeout(()=>{signupForm.reset();loginTab.click();},1500);
+});
+
+// Login
+loginForm.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPassword').value.trim();
+  let users=JSON.parse(localStorage.getItem('users')||"[]");
+  const found=users.find(u=>u.email===email && u.password===pass);
+  const msg=document.getElementById('loginMsg');
+  msg.textContent="";
+  if(found){
+    loginBtn.innerHTML='<div class="spinner"></div>';
+    loginBtn.disabled=true;
+    setTimeout(()=>window.location.href="dash.html",1500);
+  }else{
+    msg.style.color='salmon';
+    msg.textContent='❌ Incorrect email or password';
+  }
+});
+
+// Send code
+document.getElementById('sendCodeBtn').addEventListener('click',()=>{
+  const phone=document.getElementById('forgotPhone').value.trim();
+  let users=JSON.parse(localStorage.getItem('users')||"[]");
+  const found=users.find(u=>u.phone===phone);
+  if(found){
+    generatedCode=Math.floor(1000+Math.random()*9000).toString();
+    verifiedPhone=phone;
+    localStorage.setItem('resetCode',generatedCode);
+    noticeBox.style.display='block';
+    noticeBox.textContent='✅ Check code sent to your number';
+    setTimeout(()=>{forgotForm.classList.remove('active');verifyForm.classList.add('active');},1200);
+  }else{
+    noticeBox.style.display='block';
+    noticeBox.textContent='❌ Phone number not registered!';
+    noticeBox.style.color='salmon';
+  }
+});
+
+// Verify code
+document.getElementById('verifyCodeBtn').addEventListener('click',()=>{
+  const code=document.getElementById('verifyCodeInput').value.trim();
+  const verifyMsg=document.getElementById('verifyMsg');
+  if(code===localStorage.getItem('resetCode')){
+    verifyMsg.style.display='block';verifyMsg.style.color='lightgreen';
+    verifyMsg.textContent='✅ Code verified successfully!';
+    setTimeout(()=>{verifyForm.classList.remove('active');resetForm.classList.add('active');},1000);
+  }else{
+    verifyMsg.style.display='block';verifyMsg.style.color='salmon';
+    verifyMsg.textContent='❌ Incorrect code!';
+  }
+});
+
+// Reset password
+document.getElementById('resetPasswordBtn').addEventListener('click',()=>{
+  const newPass=document.getElementById('newPassword').value.trim();
+  let users=JSON.parse(localStorage.getItem('users')||"[]");
+  const userIndex=users.findIndex(u=>u.phone===verifiedPhone);
+  if(userIndex!==-1){
+    users[userIndex].password=newPass;
+    localStorage.setItem('users',JSON.stringify(users));
+    localStorage.removeItem('resetCode');
+    document.getElementById('resetMsg').style.display='block';
+    document.getElementById('resetMsg').textContent='✅ Password reset successful!';
+    setTimeout(()=>{resetForm.classList.remove('active');loginForm.classList.add('active');},1500);
+  }
+});
+
+// Toggle password
+function togglePassword(id){
+  const input=document.getElementById(id);
+  input.type=input.type==='password'?'text':'password';
+}
+</script>
+
+</body>
+</html>
